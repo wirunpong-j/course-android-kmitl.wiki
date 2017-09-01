@@ -17,10 +17,7 @@ Dot.jajva : ทำหน้าที่เป็น Model
 
 ทำ App สร้างจุดวงกลมบนจอ โดยให้ ถ้าคลิกปุ่ม Random Dot จะมีจดวงกลมขึ้นบนหน้าจอบนตำแหน่งสุ่ม
 
-
-
-
-
+![](https://github.com/wirunpong-j/course-android-kmitl/blob/master/lab/lab03/Wiki/Dot-01.gif)
 
 สิ่งที่ทำเพิ่ม (Extra)
 มีปุ่ม Clear Dot เมื่อคลิก จะทำการล้างจุดบนหน้าจอทั้งหมด : ซึ่งวิธีที่ใช้คือ เมื่อทำการสร้าง Object Dot ใหม่ทุกครั้ง ให้ทำการ Add Object ลงไปใน ArrayList<Dot> แล้วค่อยแสดงผลที่ DotView ซึ่งเมื่อเรากดปุ่ม Clear Dot แล้ว Controller จะทำการเช็คและเข้า Method เพื่อ Clear ข้อมูลใน ArrayList<Dot> ทั้งหมด และแสดงผลทางหน้าจออีกครั้ง
