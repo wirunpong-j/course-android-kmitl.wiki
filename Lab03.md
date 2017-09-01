@@ -24,7 +24,7 @@
 
 ![](https://github.com/wirunpong-j/course-android-kmitl/blob/master/lab/lab03/Wiki/Dot-02.gif)
 
-**2. เมื่อมีการสร้างจุด ให้สุ่มสีด้วย** : วิธีที่ใช้คือ **Class Paint** นั้นจะมี **Method** ที่ชื่อว่า `.setARGB(int a, int r, int g, int b)` <br>
+**2. เมื่อมีการสร้างจุด ให้สุ่มสีด้วย** : วิธีที่ใช้คือ **Class Paint** นั้นจะมี **Method** ที่ชื่อว่า<br> `.setARGB(int a, int r, int g, int b)` <br>
 โดยจะต้องใส่ค่า
 - Alpha (a) : ค่าความโปร่งแสงตั้งแต่ 0-255 ถ้าใส่ 0 จะโปร่งแสงหรือล่องหนนั้นเอง <br>
 - R : ค่าสีแดง ตั้งแต่ 0-255 <br>
