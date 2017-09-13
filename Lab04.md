@@ -1,6 +1,6 @@
 # Lab04 : Intent And Filter
 **Intent** คือ การย้ายจาก Activity หนึ่งไปยังอีก Activity หนึ่ง แบ่ง Intent ได้ 2 ประเภท คือ <br>
-- **Explicit Intent** คือ การย้ายหน้าโดยระบุชื่อ Component ของเป้าหมาย ภายใน Application เท่านั้น
+- **Explicit Intent** คือ การย้ายหน้าโดยระบุชื่อ Component ของเป้าหมาย ภายใน Application เดียวกันเท่านั้น
 
 > Ex. Code การย้ายหน้าจาก FirstActivity ไปยัง SecondActivity <br>
 `````Intent intent = new Intent(FirstActivity.this, SecondActivity.class);`````<br>
