@@ -30,7 +30,7 @@ Android Network Library : HttpsURLConnection, Volley, **Retrofit + OKHttp**, Fas
 
     `<uses-permission android:name="android.permission.INTERNET"/>`
 
-2. Add Retrofit Library  ลงใน build.gradle
+2. Add Retrofit Library  ลงใน build.gradle ของ App
 
    ```
    compile 'com.squareup.retrofit2:retrofit:2.3.0'
@@ -53,25 +53,86 @@ Android Network Library : HttpsURLConnection, Volley, **Retrofit + OKHttp**, Fas
 private void getUserProfile(String name) {
  	OkHttpClient client = new OkHttpClient.Builder().build();
  	Retrofit retrofit = new Retrofit.Builder()
- 				.baseUrl(Api.BASE)
- 				.client(client)
- 				.addConverterFactory(GsonConverterFactory.create())
-                .build();
+			.baseUrl(Api.BASE)
+			.client(client)
+			.addConverterFactory(GsonConverterFactory.create())
+			.build();
  	Api api = retrofit.create(Api.class);
  	api.getProfile(name).enqueue(new retrofit2.Callback<UserProfile>() {
  		@Override
- 		public void onResponse(retrofit2.Call<UserProfile> call, 
- 						retrofit2.Response<UserProfile> response) 
+ 		public void onResponse(retrofit2.Call<UserProfile> call, retrofit2.Response<UserProfile> response) 
  		{
  			Log.d(TAG, "onResponse: " + response.body());
  		}
-    	@Override
- 		public void onFailure(retrofit2.Call<UserProfile> call, 
- 								Throwable t) 
-        {
+		@Override
+ 		public void onFailure(retrofit2.Call<UserProfile> call, Throwable t)
+		{
  			Log.d(TAG, "onFailure");
  		}
-    });
-	}
+	});
+}
 ```
+5. ใช้ GSON Mapping โดยการจับคู่ตัวแปรบน json file กับ ตัวแปรบน model class
+
+**JSON Data**
+
+```json
+{
+	"bio": "The official Instagram for Android.",
+	"follower": 1412,
+	"following": 7643,
+	"isFollow": "false",
+	"post": 23,
+	"posts": [],
+	"urlProfile": "https://lh3.googleusercontent.com/DE1k9KAl2teMTpbb1",
+	"user": "android"
+}
+```
+
+**Java Class**
+```java
+public class UserProfile {
+	private String bio;
+	private int follower;
+	private int following;
+	private boolean isFollow;
+	private int post;
+	private String urlProfile;
+	private String user;
+	//Setter & Getter
+}
+```
+
+6. ทำการแสดงผลโดยดึงข้อมูลจาก `response.body()`
+
+
+
+
+
+### การแสดงรูปจาก URL โดยโหลดจาก Internet
+
+1. เพิ่ม library repo ที่ไฟล์ build.gradle ของ Project
+
+   ```
+   allprojects {
+   	repositories {
+   		jcenter()
+   		mavenCentral()
+   		maven { url 'https://maven.google.com' }
+   	}
+   } 
+   ```
+
+2. Add dependency ที่ไฟล์ build gradle ของ App
+  ```
+  compile 'com.github.bumptech.glide:glide:4.1.1'
+  annotationProcessor 'com.github.bumptech.glide:compiler:4.1.1' 
+  ```
+3. วิธีเรียกใช้
+  ```java
+  ImageView imageProfile = findViewById(R.id.imageProfile);
+  Glide.with(this).load(userProfile.getUrlProfile()).into(imageProfile);
+  ```
+
+![](https://github.com/wirunpong-j/course-android-kmitl/blob/master/lab/lab07/wiki/img1.png)
 
